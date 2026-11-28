@@ -1,12 +1,15 @@
 ---
 name: review-spec
-description: Independently review a draft formal feature specification against the original brief and existing-system context for omissions, contradictions, ambiguity, hidden assumptions, unverifiable requirements, conflicts, and unnecessary scope. Do not implement or rewrite the feature by default.
+description: "DEPRECATED. Independently review a draft formal feature specification against the original brief and existing-system context for omissions, contradictions, ambiguity, hidden assumptions, unverifiable requirements, conflicts, and unnecessary scope. Do not implement or rewrite the feature by default."
 metadata:
+  status: "deprecated"
   author: NiuNiu Tang
   version: "0.2.0"
 ---
 
 # Review Spec (NIU)
+
+> **Deprecated**: Deprecated (it was not installed before either). Use the Contract mode of `code-review` for spec reviews.
 
 Find concrete defects that would cause two reasonable implementers to build different systems or make the result impossible to verify.
 

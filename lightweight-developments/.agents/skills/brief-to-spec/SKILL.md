@@ -1,12 +1,15 @@
 ---
 name: brief-to-spec
-description: Convert an informal, large-feature brief into a formal behavioral specification through repository research and focused requirement clarification. Use for new subsystems, multiple states or modules, permissions, data-model changes, or external integrations; do not use for bounded local changes.
+description: "DEPRECATED. Convert an informal, large-feature brief into a formal behavioral specification through repository research and focused requirement clarification. Use for new subsystems, multiple states or modules, permissions, data-model changes, or external integrations; do not use for bounded local changes."
 metadata:
+  status: "deprecated"
   author: NiuNiu Tang
   version: "0.2.0"
 ---
 
 # Brief to Spec (NIU)
+
+> **Deprecated**: No direct replacement. Use `brief-to-mini-spec` for small changes; if the scope exceeds that, stop and discuss how to proceed with the user.
 
 Turn natural-language product intent into a formal description of what the system should do, without prematurely deciding how to implement it.
 
