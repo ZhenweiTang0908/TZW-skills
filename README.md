@@ -17,6 +17,30 @@ TZW-skills/
 │   └── write-todo-reminder/            # Turn a work request into an Apple Reminders task
 ├── lightweight-developments/           # Software development skill pack (14 active skills; 9 deprecated)
 │   ├── .agents/skills/                 # The individual development skills
+│   │   ├── brief-to-mini-spec/         # Small change to Mini Spec
+│   │   ├── diagnose/                   # Evidence-based debugging
+│   │   ├── production-database-analysis/ # Read-only production data analysis
+│   │   ├── read-module/                # Entry point for explaining a system
+│   │   ├── read-code-horizontally/     # Explain a code area
+│   │   ├── read-code-vertically/       # Trace a feature end to end
+│   │   ├── read-state-and-model/       # Lifecycles and data relationships
+│   │   ├── excellence-gap/             # Gap between acceptable and excellent design
+│   │   ├── backfill-task/              # Resumable, idempotent backfill jobs
+│   │   ├── engineering-quality/        # Code-quality constraints
+│   │   ├── code-review/                # Change, contract, and decision-logic review
+│   │   ├── session-handoff/            # Continuation record
+│   │   ├── transfer-job/               # Hand planned execution work to Pi
+│   │   └── ship-change/                # Authorized merge, deploy, and migration
+│   ├── .agents/deprecated-skills/      # Deprecated skills, kept for history
+│   │   ├── brief-to-spec/              # Request to full feature spec
+│   │   ├── spec-to-plan/               # Spec to implementation plan
+│   │   ├── implement-plan/             # Execute an implementation plan
+│   │   ├── verify-change/              # Verify a change
+│   │   ├── verify-spec/                # Verify against a spec
+│   │   ├── review-spec/                # Spec review
+│   │   ├── spec-explainer/             # Merged into brief-to-mini-spec
+│   │   ├── doubt-review/               # Merged into code-review
+│   │   └── logic-audit/                # Merged into code-review
 │   ├── catalog.yaml                    # Category catalog
 │   ├── ROUTING.md / DESIGN.md          # Routing rules and design notes
 │   ├── docs/USER-GUIDE.md              # User guide

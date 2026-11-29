@@ -17,6 +17,30 @@ TZW-skills/
 │   └── write-todo-reminder/            # 把工作需求变成 Apple 提醒事项任务
 ├── lightweight-developments/           # 软件开发 Skill 包（14 个在用，9 个已弃用）
 │   ├── .agents/skills/                 # 各个开发 Skill
+│   │   ├── brief-to-mini-spec/         # 小需求整理成 Mini Spec
+│   │   ├── diagnose/                   # 基于证据排查问题
+│   │   ├── production-database-analysis/ # 生产数据只读分析
+│   │   ├── read-module/                # 系统讲解入口
+│   │   ├── read-code-horizontally/     # 横向讲解一块代码
+│   │   ├── read-code-vertically/       # 纵向追踪一个功能
+│   │   ├── read-state-and-model/       # 状态生命周期与数据关系
+│   │   ├── excellence-gap/             # 现状与优秀设计的差距
+│   │   ├── backfill-task/              # 可恢复、幂等的数据回填任务
+│   │   ├── engineering-quality/        # 代码质量约束
+│   │   ├── code-review/                # 改动、契约、决策逻辑三种审查
+│   │   ├── session-handoff/            # 会话交接记录
+│   │   ├── transfer-job/               # 把定好计划的执行工作交给 Pi
+│   │   └── ship-change/                # 经授权的合并、部署、迁移
+│   ├── .agents/deprecated-skills/      # 已弃用的 Skill，仅保留历史
+│   │   ├── brief-to-spec/              # 需求整理成完整规格
+│   │   ├── spec-to-plan/               # 规格转实施计划
+│   │   ├── implement-plan/             # 按实施计划开发
+│   │   ├── verify-change/              # 验证改动
+│   │   ├── verify-spec/                # 对照规格验证
+│   │   ├── review-spec/                # 规格审查
+│   │   ├── spec-explainer/             # 已并入 brief-to-mini-spec
+│   │   ├── doubt-review/               # 已并入 code-review
+│   │   └── logic-audit/                # 已并入 code-review
 │   ├── catalog.yaml                    # 分类清单
 │   ├── ROUTING.md / DESIGN.md          # 选路规则与设计说明
 │   ├── docs/USER-GUIDE.md              # 使用指南
