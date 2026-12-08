@@ -75,3 +75,7 @@ Do not deliver unless all of these are true:
 - Steps are visually distinct without forcing each step onto a new page or leaving large empty areas.
 - No unrequested generator credit, skill name, watermark, or author attribution appears in the document or its metadata.
 - The final rendered pages have been inspected, not merely generated.
+
+## Humanize the wording
+
+Before rendering the PDF, run the tutorial prose (introductions, step text, notes) through the `humanizer` skill in embedded mode (return only the final text). Keep UI labels, commands, step numbering and the layout this skill requires unchanged. If the skill is unavailable, say so and continue.

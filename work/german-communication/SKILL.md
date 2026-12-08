@@ -72,3 +72,7 @@ Observation and next step:
 ## Output
 
 When the user asks for a message, return the finished German message first. Explain edits only when requested or when an ambiguity materially affects the wording. Do not add a greeting, signoff, deadline, or context that the user did not provide.
+
+## Humanize the wording
+
+Before delivering, run the German draft through the `humanizer` skill in embedded mode (return only the final text). The style rules in this skill take priority, and plain translations of incoming messages stay faithful to the source. If the skill is unavailable, say so and continue.

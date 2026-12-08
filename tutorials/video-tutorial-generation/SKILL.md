@@ -254,3 +254,7 @@ German is the default. Use `--language en` for one alternate language or `--lang
 Produce the finished video, its subtitle track, a poster frame, a build manifest, quality and build reports, per-scene and per-segment audio, the captured screenshots, visual diffs, baselines, and a disposable build cache. Do not prescribe the file names; treat them as an internal detail of the output directory. Keep all build state inside the output directory.
 
 Report results by artifact role and by the output directory. Never state the names of the produced files in the response.
+
+## Humanize the wording
+
+Before any paid text-to-speech call, run the narration and subtitle script through the `humanizer` skill in embedded mode (return only the final text). Keep UI labels, scene structure and timing constraints unchanged. If the skill is unavailable, say so and continue.
