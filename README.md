@@ -111,7 +111,7 @@ A pack covering requirements, design, implementation, verification, and release.
 
 | Skill | Purpose |
 | --- | --- |
-| `show-frontend` | Run the app locally on mock data with no outbound network or LLM calls, and open the changed UI in Chrome. Mode 1 opens every UI state as tabs in one group; Mode 2 (default) opens only key tabs and lets you click through. |
+| `show-frontend` | Run the app locally on mock data with no outbound requests or LLM calls, and open the changed UI in Chrome. Mode 1 opens every UI state as tabs in one group; Mode 2 (default) opens only key tabs and lets you click through. |
 
 ### Study (`study/`)
 
