@@ -49,6 +49,8 @@ TZW-skills/
 ├── computer/                           # Computer maintenance (read-only checks)
 │   ├── computer-health-check/          # Checkup: heat, slowness, battery, suspicious programs
 │   └── computer-software-audit/        # Installed-software inventory and cleanup candidates
+├── frontend/
+│   └── show-frontend/                  # Show every changed UI in Chrome on a local, mocked setup
 ├── study/
 │   └── anki-add-words/                 # Complete ad hoc German words and import them into Anki
 ├── research/
@@ -104,6 +106,12 @@ A pack covering requirements, design, implementation, verification, and release.
 | --- | --- |
 | `computer-health-check` | macOS checkup: CPU, memory, heat, battery, disk, background jobs, dev processes, security settings, suspicious programs. Read-only; any fix needs per-item confirmation. |
 | `computer-software-audit` | Inventory installed apps, CLI tools, runtimes, and leftover data to find cleanup candidates. Read-only; never uninstalls anything. |
+
+### Frontend (`frontend/`)
+
+| Skill | Purpose |
+| --- | --- |
+| `show-frontend` | Run the app locally on mock data with no outbound network or LLM calls, and open the changed UI in Chrome. Mode 1 opens every UI state as tabs in one group; Mode 2 (default) opens only key tabs and lets you click through. |
 
 ### Study (`study/`)
 

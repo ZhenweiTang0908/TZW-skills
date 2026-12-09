@@ -1,0 +1,5 @@
+interface:
+  display_name: "Show Frontend (NIU)"
+  short_description: "Show every changed UI in Chrome on a fully local, mocked setup"
+  brand_color: "#2563EB"
+  default_prompt: "Use $show-frontend to show me the UI changes you just made."

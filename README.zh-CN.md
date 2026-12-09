@@ -49,6 +49,8 @@ TZW-skills/
 ├── computer/                           # 电脑维护（只读检查）
 │   ├── computer-health-check/          # 电脑体检：发热、卡顿、耗电、可疑程序
 │   └── computer-software-audit/        # 已安装软件盘点与清理建议
+├── frontend/
+│   └── show-frontend/                  # 在本地 mock 环境里用 Chrome 展示所有改动的 UI
 ├── study/
 │   └── anki-add-words/                 # 补全临时补充的德语单词并导入 Anki
 ├── research/
@@ -104,6 +106,12 @@ TZW-skills/
 | --- | --- |
 | `computer-health-check` | macOS 体检：CPU、内存、发热、电池、磁盘、后台任务、开发进程、安全设置、可疑程序。只读，任何处理都要逐项确认。 |
 | `computer-software-audit` | 盘点已安装的软件、命令行工具、运行时和残留数据，找出可清理的候选项。只读，不卸载任何东西。 |
+
+### 前端（`frontend/`）
+
+| Skill | 用途 |
+| --- | --- |
+| `show-frontend` | 在本地用 mock 数据跑起应用，不对外联网、不调用大模型，并在 Chrome 里展示改动涉及的 UI。模式一：把所有 UI 状态开成同一个分组里的多个 Tab；模式二（默认）：只开关键 Tab，由你点击推进。 |
 
 ### 学习（`study/`）
 
