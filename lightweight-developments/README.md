@@ -14,16 +14,20 @@ Start with natural language. Codex should select one primary skill, optionally `
 
 ```text
 Natural request
-├─ small behavior change ─→ brief-to-mini-spec ─→ implement + engineering-quality ─→ verify-change
-├─ substantial feature   ─→ brief-to-spec ─→ spec-explainer ─→ approval ─→ spec-to-plan
-│                          └→ implement-plan + engineering-quality ─→ verify-spec ─→ optional ship-change
-├─ bug or incident       ─→ diagnose ─→ Fix Contract ─→ authorized fix ─→ verify-change
+├─ small behavior change ─→ brief-to-mini-spec ─→ implement + engineering-quality ─→ optional code-review
+├─ bug or incident       ─→ diagnose ─→ Fix Contract ─→ authorized fix ─→ optional code-review
 ├─ system understanding ─→ read-module / read-code-horizontally / read-code-vertically / read-state-and-model
 ├─ design quality gap   ─→ excellence-gap ─→ gap report, no edits
 ├─ production data      ─→ production-database-analysis ─→ read-only findings
-├─ rules or decisions   ─→ logic-audit ─→ no change, Mini Spec, or Formal Spec
-└─ pause or transfer    ─→ session-handoff
+├─ backfill job         ─→ backfill-task ─→ resumable, idempotent job design
+├─ rules or decisions   ─→ code-review (Decision logic) ─→ no change, or Mini Spec
+├─ review a change/spec ─→ code-review (Change / Contract)
+├─ pause or transfer    ─→ session-handoff
+├─ planned bulk work    ─→ /transfer-job (explicit invocation only) ─→ Pi executes, Claude verifies
+└─ merge or deploy      ─→ ship-change (explicit authorization only)
 ```
+
+Work larger than a Mini Spec (new states, schema changes, permissions, external systems, hard rollback) is reported back to the user, who decides how to proceed. The old formal Spec path is deprecated; see `DESIGN.md`.
 
 See the [complete user guide](docs/USER-GUIDE.md) for branch purposes, steps, examples, composition, and safety boundaries.
 
@@ -34,9 +38,7 @@ See the [complete user guide](docs/USER-GUIDE.md) for branch purposes, steps, ex
 - `ROUTING.md` is the compact selection guide and overlap audit.
 - `AGENTS.md` supplies a minimal engineering baseline for repositories using the pack.
 
-The `brief-to-spec` skill also contains on-demand reference modules for data modeling, Pipeline and State Machine design, failure recovery, permissions, integrations, concurrency, observability, compatibility, and scale. They are loaded only when the feature needs that dimension. `spec-explainer` builds on that Pipeline guidance and the explanatory style of `read-code-horizontally`, then enriches the draft with stage-by-stage walkthroughs, checkpoints, edge cases, and Mermaid diagrams without turning requirements into an implementation plan.
-
-`review-spec` is retained in the repository for now, but is temporarily not used in the lightweight workflow and is not installed as a global GPT Skill.
+Deprecated skills (`brief-to-spec`, `spec-to-plan`, `implement-plan`, `verify-change`, `verify-spec`, `review-spec`, `spec-explainer`, `doubt-review`, `logic-audit`) are kept under `.agents/deprecated-skills/` for history only. They are not installed or routed to. `spec-explainer` was folded into `brief-to-mini-spec`; `doubt-review` and `logic-audit` were folded into `code-review`.
 
 ## Project tooling
 
@@ -51,10 +53,7 @@ uv run python scripts/package_skills.py
 
 `validate_pack.py` checks skill metadata, UI metadata, signatures, assets, catalog coverage, and relative links. `audit_descriptions.py` surfaces likely routing overlap for human review. `package_skills.py` creates deterministic full-pack and per-skill ZIP files plus SHA-256 checksums under `dist/`.
 
-Two skills include focused helpers:
-
-- `production-database-analysis/scripts/check_sql_read_only.py` conservatively rejects obviously unsafe SQL before database execution. It cannot replace server-enforced read-only credentials, transactions, timeouts, or human review.
-- `verify-spec/scripts/check_requirement_coverage.py` checks that each requirement identifier has one reported status. It cannot judge whether the evidence is correct.
+One active skill includes a focused helper: `production-database-analysis/scripts/check_sql_read_only.py` conservatively rejects obviously unsafe SQL before database execution. It cannot replace server-enforced read-only credentials, transactions, timeouts, or human review.
 
 ## References used for design
 

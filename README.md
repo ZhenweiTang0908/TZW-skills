@@ -58,6 +58,8 @@ TZW-skills/
 ├── tutorials/                          # Product tutorials
 │   ├── pdf-tutorial-generation/        # Annotated, screenshot-based PDF tutorials
 │   └── video-tutorial-generation/      # Narrated, subtitled product walkthrough videos
+├── scripts/
+│   └── validate_all.py                 # Validate every skill: frontmatter, [NIU] tag, links, README coverage
 ├── Temp/                               # Generated artifacts and temporary files (git-ignored)
 └── output/                             # Legacy artifact folder (git-ignored)
 ```
@@ -133,6 +135,14 @@ Both skills run only when explicitly named.
 | --- | --- |
 | `pdf-tutorial-generation` | Build step-by-step PDF tutorials from UI screenshots, with red frames and numbered badges. German by default. |
 | `video-tutorial-generation` | Record real browser-window interactions, add TTS narration and subtitles, and render a walkthrough video with Remotion. Uses a paid text-to-speech API. |
+
+## Skills that live outside this repo
+
+- The German study skills (`daily-lesson`, `anki-import`, `anki-delete-words`, and the rest of the daily-lesson chain) belong to `~/Code/interaction-learning/.agents/skills/` and are versioned there. The global links in `~/.claude/skills` and `~/.codex/skills` point at that single source; do not copy them into this repo.
+- `find-skills` is third-party and lives in `~/.agents/skills/`.
+- `show-frontend` is for reviewing a change in the browser on mock data. The older `frontend-design` skill is deprecated; the personal frontend system lives in `~/Code/myFrontendDevSolution`.
+
+Run `python3 scripts/validate_all.py --links` after adding or renaming a skill. It checks all categories and reports broken symlinks in the agent skill directories.
 
 ## Installation
 

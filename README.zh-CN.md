@@ -58,6 +58,8 @@ TZW-skills/
 ├── tutorials/                          # 产品教程制作
 │   ├── pdf-tutorial-generation/        # 截图标注的 PDF 操作教程
 │   └── video-tutorial-generation/      # 带配音字幕的产品演示视频
+├── scripts/
+│   └── validate_all.py                 # 校验所有 Skill：头部信息、[NIU] 标记、链接、README 覆盖
 ├── Temp/                               # 生成产物与临时文件（Git 忽略）
 └── output/                             # 旧版产物目录（Git 忽略）
 ```
@@ -97,7 +99,7 @@ TZW-skills/
 | `engineering-quality` | 写代码时遵守的通用质量约束。 |
 | `code-review` | 三种模式：审查代码改动；对照契约挑刺规格、方案或迁移；审计业务规则和状态流转的反例。只链接到 Codex，避免和 Claude Code 自带的 `/code-review` 撞名。 |
 | `session-handoff` | 换会话或换 Agent 时留下简洁的交接记录。 |
-| `transfer-job` | 把已定好计划、token 消耗大的重复执行工作交给 Pi（DeepSeek Flash），交回后独立验收。只在明确要求时使用。 |
+| `transfer-job` | 把已定好计划、token 消耗大的重复执行工作交给 Pi（DeepSeek Flash），交回后独立验收。只在你显式输入 `/transfer-job` 时运行，不会自动触发。 |
 | `ship-change` | 合并、部署、迁移前必须拿到明确授权，并做前后检查和回滚预案。 |
 
 ### 电脑维护（`computer/`）
@@ -133,6 +135,14 @@ TZW-skills/
 | --- | --- |
 | `pdf-tutorial-generation` | 用界面截图生成分步骤 PDF 教程，自动画红框和编号，默认德语。 |
 | `video-tutorial-generation` | 从真实浏览器窗口录制操作，加上 TTS 配音和字幕，用 Remotion 渲染成演示视频。会调用付费的语音合成接口。 |
+
+## 不在本仓库的 Skill
+
+- 德语学习类 skill（`daily-lesson`、`anki-import`、`anki-delete-words` 及日课链上的其他 skill）属于 `~/Code/interaction-learning/.agents/skills/`，在那边做版本管理。`~/.claude/skills` 和 `~/.codex/skills` 里的全局链接都指向这一份，不要复制到本仓库。
+- `find-skills` 是第三方的，放在 `~/.agents/skills/`。
+- `show-frontend` 用来在浏览器里用 mock 数据审阅改动。旧的 `frontend-design` 已弃用，个人前端体系在 `~/Code/myFrontendDevSolution`。
+
+新增或改名 Skill 之后，运行 `python3 scripts/validate_all.py --links`。它检查所有分类，也会报告各 agent skill 目录里的失效软链接。
 
 ## 安装
 

@@ -16,7 +16,7 @@
 | Audit business rules, routing, state transitions, or prompts for counterexamples | `code-review` (Decision logic mode) | Not an incident explanation; no automatic edits |
 | Apply implementation quality constraints | `engineering-quality` | Cross-cutting; not a primary workflow |
 | Preserve minimal continuation context | `session-handoff` | Not a transcript or project summary |
-| Hand off token-heavy, planned execution work to Pi | `transfer-job` | Only on explicit request; Claude plans, Pi executes |
+| Hand off token-heavy, planned execution work to Pi | `transfer-job` | Only when the user invokes `/transfer-job` explicitly (at the start of the message); never auto-selected. Claude plans, Pi executes |
 | Merge, deploy, migrate, or roll out | `ship-change` | Requires explicit authorization |
 
 Deprecated and not routed to: `brief-to-spec`, `spec-explainer` (folded into `brief-to-mini-spec`), `spec-to-plan`, `verify-change`, `verify-spec`, `review-spec`, `implement-plan`, `doubt-review` (folded into `code-review`), `logic-audit` (folded into `code-review`).

@@ -56,7 +56,7 @@ Natural-language request
      $session-handoff  → preserve minimal continuation context at any stage
      $code-review      → review a diff, challenge an artifact, or audit rules
      $ship-change      → perform an explicitly authorized delivery action
-     $transfer-job     → hand planned, token-heavy execution to Pi (explicit request only)
+     $transfer-job     → hand planned, token-heavy execution to Pi (explicit `/transfer-job` invocation only; never auto-selected)
 ```
 
 ## Choose a branch
