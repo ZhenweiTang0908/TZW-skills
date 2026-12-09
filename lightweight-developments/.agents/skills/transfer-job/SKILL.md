@@ -1,10 +1,10 @@
 ---
 name: transfer-job
-description: Hand token-heavy, repetitive execution work to the Pi agent (DeepSeek Flash) when the user explicitly asks to hand it to Pi ("hand to Pi", "let Pi do it"). Claude owns the thinking and the plan; Pi only executes a settled plan. Do not use unless the user asks for Pi by name. [NIU]
+description: Hand token-heavy, repetitive execution work to the Pi agent (DeepSeek Flash). Claude owns the thinking and the plan; Pi only executes a settled plan. Runs only when the user invokes it explicitly with /transfer-job; never invoke it automatically. [NIU]
 disable-model-invocation: true
 metadata:
   author: NiuNiu Tang
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Transfer Job (NIU)
@@ -13,7 +13,7 @@ Pi is the cheap, high-volume hands. Claude is the brain. Use this skill to move 
 
 ## When to use
 
-Use only when the user explicitly asks to hand work to Pi, and the work is:
+Use only when the user explicitly invokes this skill (`/transfer-job`). The user does not need to say "Pi"; invoking the skill is the request. Never invoke it on your own. The work should be:
 
 - Token-heavy and mechanical: bulk edits across many files, mass renames, test backfills, boilerplate, data reshaping, long repetitive runs.
 - Already planned: the steps, files and verification are known. Pi does not design, decide, or debug.
