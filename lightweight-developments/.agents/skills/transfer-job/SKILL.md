@@ -4,7 +4,7 @@ description: Hand token-heavy, repetitive execution work to the Pi agent (DeepSe
 disable-model-invocation: true
 metadata:
   author: NiuNiu Tang
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Transfer Job (NIU)
@@ -34,12 +34,14 @@ Current defaults and commands live in `references/pi-runtime.md`. Default invoca
 pi -p \
   --provider opencode-go \
   --model deepseek-v4.1-flash \
-  --thinking medium \
+  --thinking max \
   --name <slug> \
   "Read .pi-handoff/<file>.md and execute it exactly. Do not change scope. When done, report changed files, commands run, test output, and anything blocked."
 ```
 
-- Always use `--thinking medium` or `off`. Never `low` (it stalls, see runtime reference).
+- Default: `opencode-go` / `deepseek-v4.1-flash` at `--thinking max`.
+- Fallback (opencode-go auth, quota, or outage errors): the official DeepSeek API, `--provider deepseek --model deepseek-flash --thinking minimal` (light effort). Switch only after the default fails, and tell the user you switched.
+- Do not use `low`: it stalls on tool-call continuations (see runtime reference).
 - Long runs: launch in the background and tee to `.pi-handoff/<slug>.log`. Host command timeouts kill long foreground runs mid-edit.
 - Do not edit the same files while Pi runs.
 
