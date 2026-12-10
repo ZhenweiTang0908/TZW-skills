@@ -24,10 +24,10 @@ Never let Git track generated video artifacts unless the user explicitly specifi
 
 ```yaml
 tts_provider: AIHubMix
-tts_model: gemini-3.8-flash-lite-tts
-tts_voice: Kore
+tts_model: eleven_flash_v2_5
+tts_voice: XrExE9yKIg1WjnnlVkGX  # ElevenLabs Matilda, female
 tts_fallback_model: gpt-4o-mini-tts
-tts_fallback_voice: cedar
+tts_fallback_voice: nova
 tts_speed: 1.0
 tts_endpoint: https://api.inferera.com/v1/audio/speech
 tts_base_url: ${AI_HUB_BASEURL}
