@@ -78,4 +78,4 @@ Do not deliver unless all of these are true:
 
 ## Humanize the wording
 
-Before rendering the PDF, run the tutorial prose (introductions, step text, notes) through the `humanizer` skill in embedded mode (return only the final text). Keep UI labels, commands, step numbering and the layout this skill requires unchanged. If the skill is unavailable, say so and continue.
+**Mandatory step.** Before rendering the PDF, the tutorial prose (introductions, step text, notes) must go through the `humanizer` skill: call it with the Skill tool (`humanizer`, embedded mode, return only the final text) and use its result. Doing the check in your head does not count; do not render the PDF from prose that has not been through the Skill call. Keep UI labels, commands, step numbering and the layout this skill requires unchanged. If the Skill call fails or the skill is unavailable, say so explicitly in your reply and only then continue.

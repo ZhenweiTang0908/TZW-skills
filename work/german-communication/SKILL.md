@@ -75,4 +75,4 @@ When the user asks for a message, return the finished German message first. Expl
 
 ## Humanize the wording
 
-Before delivering, run the German draft through the `humanizer` skill in embedded mode (return only the final text). The style rules in this skill take priority, and plain translations of incoming messages stay faithful to the source. If the skill is unavailable, say so and continue.
+**Mandatory step.** Every German draft you write must go through the `humanizer` skill before you deliver it: call it with the Skill tool (`humanizer`, embedded mode, return only the final text) and deliver its result. This applies to every draft, however short; doing the check in your head does not count, and a draft that has not been through the Skill call must not be delivered. The style rules in this skill take priority over humanizer's suggestions. Plain translations of incoming messages into Chinese are exempt and stay faithful to the source. If the Skill call fails or the skill is unavailable, say so explicitly in your reply and only then continue.
