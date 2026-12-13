@@ -18,7 +18,7 @@ categories:
     - "engineering-quality"
     - "test-writing"
   auxiliary:
-    - "code-review"
+    - "challenge-review"
     - "session-handoff"
     - "transfer-job"
     - "ship-change"
@@ -33,7 +33,7 @@ categories:
     - "doubt-review"
     - "logic-audit"
 composition:
-  default: "one primary skill, optionally one cross-cutting skill and one review skill (code-review)"
+  default: "one primary skill, optionally one cross-cutting skill and one review step (built-in code review for diffs, challenge-review for plans and rules)"
   implementation_quality: "engineering-quality"
   production_mutation: "ship-change with explicit authorization"
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Challenge Review (NIU)"
+  short_description: "Challenge plans against contracts, falsify rules"
+  brand_color: "#2563EB"
+  default_prompt: "Use $challenge-review. For a spec, plan, or migration, test it against its contract (Contract mode). For rules or state transitions, look for counterexamples and unnecessary complexity (Decision logic mode). Review only; do not edit."

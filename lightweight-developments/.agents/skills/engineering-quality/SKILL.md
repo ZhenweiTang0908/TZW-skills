@@ -37,7 +37,7 @@ Read repository instructions and nearby code, tests, types, error patterns, nami
 - Avoid unrelated refactors and formatting churn.
 - Remove dead code made obsolete by the change when ownership and scope are clear.
 - Comments explain why a non-obvious choice or constraint exists, not what the syntax does.
-- Tests should observe behavior and important failure modes, not implementation trivia.
+- When writing or changing tests, apply `test-writing`.
 
 ## Self-check
 
@@ -65,7 +65,7 @@ Stop when the minimal correct change conflicts with the approved contract or pla
 ## Routing examples
 
 - Use: Alongside implementing an approved attachment-storage Mini Spec.
-- Do not use: To decide whether the attachment requirement is correct. (`brief-to-mini-spec` or `code-review` (Decision logic mode))
+- Do not use: To decide whether the attachment requirement is correct. (`brief-to-mini-spec` or `challenge-review` (Decision logic mode))
 - Borderline: A tiny implementation reveals duplicated code; deduplicate only when required for the change's clarity and low risk, otherwise report it separately.
 
 — NiuNiu Tang

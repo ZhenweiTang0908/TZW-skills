@@ -17,7 +17,7 @@ Adding or extending tests for a feature, an authorized fix, a refactor safety ne
 ## Do not use when
 
 - The task is to find out why an existing test fails; use `diagnose`.
-- The task is reviewing a change or suite; use `code-review`.
+- The task is reviewing a change or suite; use the built-in code review.
 - The question is framework or CI setup only, with no tests to write.
 
 ## Expected input

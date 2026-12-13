@@ -18,7 +18,7 @@ There is an observed failure, anomaly, regression, performance problem, integrat
 
 - The user is requesting a known behavior change rather than reporting unexpected behavior.
 - The task is solely a production-data question with no application fault to localize; use `production-database-analysis`.
-- The artifact is a rule system being challenged without an observed incident; use `code-review` (Decision logic mode).
+- The artifact is a rule system being challenged without an observed incident; use `challenge-review` (Decision logic mode).
 
 ## Expected input
 
@@ -55,7 +55,7 @@ Read repository instructions, errors and stack traces in full, relevant code and
 ## Verification
 ```
 
-A Fix Contract is the Mini Spec for a defect. It states the confirmed cause it addresses, the expected behavior after the fix, the behavior that must remain unchanged, and the regression check, which must fail on the unfixed code and pass after the fix. Write it once the root cause is supported, even when no fix is authorized yet; omit it while only ranked hypotheses remain. Verify the fix against this contract with a focused regression check.
+A Fix Contract is the Mini Spec for a defect. It states the confirmed cause it addresses, the expected behavior after the fix, the behavior that must remain unchanged, and the regression check, which must fail on the unfixed code and pass after the fix. Write it once the root cause is supported, even when no fix is authorized yet; omit it while only ranked hypotheses remain. Verify the fix against this contract with a focused regression check, written with `test-writing` (seen red on the unfixed code; no edits to existing tests to get green).
 
 Separate facts, inferences, and unknowns. Include reproduction or query details that another engineer can repeat safely.
 
@@ -65,7 +65,7 @@ When saving the investigation, start from [the diagnosis report template](assets
 
 - Investigation is read-only by default. Do not modify business code, production data, configuration, or external state.
 - A request to "look into" or "find out why" is not authorization to fix.
-- If the user explicitly authorized a fix, implement only after the cause and Fix Contract are clear; apply `engineering-quality` and verify the regression.
+- If the user explicitly authorized a fix, implement only after the cause and Fix Contract are clear; apply `engineering-quality` and `test-writing`, and verify the regression.
 - Never weaken a test or requirement merely to remove a failure.
 
 ## Stop or escalate

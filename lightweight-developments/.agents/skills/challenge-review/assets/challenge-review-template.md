@@ -1,12 +1,12 @@
-# Code Review: <Target>
+# Challenge Review: <Target>
 
-Mode: Change | Contract | Decision logic
+Mode: Contract | Decision logic
 
 ## Findings
 
 ### <Severity>: <Concise issue title>
 
-- Location:
+- Location or rule path:
 - Trigger:
 - Impact:
 - Evidence:
@@ -28,9 +28,5 @@ Mode: Change | Contract | Decision logic
 ## Residual Risk
 
 - <Area not verified>
-
-## Review Summary
-
-<Finding counts and overall risk, without claiming feature acceptance.>
 
 — NiuNiu Tang

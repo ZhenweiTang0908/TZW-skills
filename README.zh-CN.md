@@ -28,7 +28,7 @@ TZW-skills/
 │   │   ├── backfill-task/              # 可恢复、幂等的数据回填任务
 │   │   ├── test-writing/               # AI 自写自测的测试规则
 │   │   ├── engineering-quality/        # 代码质量约束
-│   │   ├── code-review/                # 改动、契约、决策逻辑三种审查
+│   │   ├── challenge-review/           # 契约挑刺、决策逻辑反例
 │   │   ├── session-handoff/            # 会话交接记录
 │   │   ├── transfer-job/               # 把定好计划的执行工作交给 Pi
 │   │   └── ship-change/                # 经授权的合并、部署、迁移
@@ -40,8 +40,8 @@ TZW-skills/
 │   │   ├── verify-spec/                # 对照规格验证
 │   │   ├── review-spec/                # 规格审查
 │   │   ├── spec-explainer/             # 已并入 brief-to-mini-spec
-│   │   ├── doubt-review/               # 已并入 code-review
-│   │   └── logic-audit/                # 已并入 code-review
+│   │   ├── doubt-review/               # 已并入 challenge-review
+│   │   └── logic-audit/                # 已并入 challenge-review
 │   ├── catalog.yaml                    # 分类清单
 │   ├── ROUTING.md / DESIGN.md          # 选路规则与设计说明
 │   ├── docs/USER-GUIDE.md              # 使用指南
@@ -99,7 +99,7 @@ TZW-skills/
 | --- | --- |
 | `engineering-quality` | 写代码时遵守的通用质量约束。 |
 | `test-writing` | AI 给自己写的代码写测试：独立 oracle、先红后绿、不准改测试作弊。全自动，不需要人审。 |
-| `code-review` | 三种模式：审查代码改动；对照契约挑刺规格、方案或迁移；审计业务规则和状态流转的反例。只链接到 Codex，避免和 Claude Code 自带的 `/code-review` 撞名。 |
+| `challenge-review` | 两种模式：对照契约挑刺规格、方案或迁移；审计业务规则和状态流转的反例。审代码改动交给内置的 `/code-review`。 |
 | `session-handoff` | 换会话或换 Agent 时留下简洁的交接记录。 |
 | `transfer-job` | 把已定好计划、token 消耗大的重复执行工作交给 Pi（DeepSeek Flash），交回后独立验收。只在你显式输入 `/transfer-job` 时运行，不会自动触发。 |
 | `ship-change` | 合并、部署、迁移前必须拿到明确授权，并做前后检查和回滚预案。 |

@@ -14,14 +14,14 @@ Start with natural language. Codex should select one primary skill, optionally `
 
 ```text
 Natural request
-├─ small behavior change ─→ brief-to-mini-spec ─→ implement + engineering-quality ─→ optional code-review
-├─ bug or incident       ─→ diagnose ─→ Fix Contract ─→ authorized fix ─→ optional code-review
+├─ small behavior change ─→ brief-to-mini-spec ─→ implement + engineering-quality ─→ optional built-in code review
+├─ bug or incident       ─→ diagnose ─→ Fix Contract ─→ authorized fix ─→ optional built-in code review
 ├─ system understanding ─→ read-module / read-code-horizontally / read-code-vertically / read-state-and-model
 ├─ design quality gap   ─→ excellence-gap ─→ gap report, no edits
 ├─ production data      ─→ production-database-analysis ─→ read-only findings
 ├─ backfill job         ─→ backfill-task ─→ resumable, idempotent job design
-├─ rules or decisions   ─→ code-review (Decision logic) ─→ no change, or Mini Spec
-├─ review a change/spec ─→ code-review (Change / Contract)
+├─ rules or decisions   ─→ challenge-review (Decision logic) ─→ no change, or Mini Spec
+├─ challenge a spec     ─→ challenge-review (Contract); diffs use built-in code review
 ├─ pause or transfer    ─→ session-handoff
 ├─ planned bulk work    ─→ /transfer-job (explicit invocation only) ─→ Pi executes, Claude verifies
 └─ merge or deploy      ─→ ship-change (explicit authorization only)

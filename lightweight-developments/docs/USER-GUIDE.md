@@ -2,9 +2,9 @@
 
 Describe the work naturally. The agent picks the smallest workflow that can produce reliable evidence. Invoke a skill with `$skill-name` only to force or correct routing.
 
-Active skills (15): `brief-to-mini-spec`, `diagnose`, `production-database-analysis`, `read-module`, `read-code-horizontally`, `read-code-vertically`, `read-state-and-model`, `excellence-gap`, `backfill-task`, `engineering-quality`, `test-writing`, `code-review`, `session-handoff`, `transfer-job`, `ship-change`.
+Active skills (15): `brief-to-mini-spec`, `diagnose`, `production-database-analysis`, `read-module`, `read-code-horizontally`, `read-code-vertically`, `read-state-and-model`, `excellence-gap`, `backfill-task`, `engineering-quality`, `test-writing`, `challenge-review`, `session-handoff`, `transfer-job`, `ship-change`.
 
-Deprecated (moved to `.agents/deprecated-skills/`, not linked, not routed to): `brief-to-spec`, `spec-to-plan`, `verify-change`, `verify-spec`, `review-spec`, `spec-explainer` (folded into `brief-to-mini-spec`), `doubt-review` and `logic-audit` (folded into `code-review`).
+Deprecated (moved to `.agents/deprecated-skills/`, not linked, not routed to): `brief-to-spec`, `spec-to-plan`, `verify-change`, `verify-spec`, `review-spec`, `spec-explainer` (folded into `brief-to-mini-spec`), `doubt-review` and `logic-audit` (folded into `challenge-review`).
 
 ## Workflow map
 
@@ -15,7 +15,7 @@ Natural-language request
 │    $brief-to-mini-spec
 │      → Mini Spec (+ walkthrough and diagrams when the flow branches)
 │      → direct implementation, with $engineering-quality while editing code
-│      → $code-review (Change) on the completed diff when independent review helps
+│      → built-in /code-review on the completed diff when independent review helps
 │      → if scope grows past a Mini Spec: stop and discuss with the user
 │
 ├─ 2. Something is broken or unexpected?
@@ -33,7 +33,7 @@ Natural-language request
 │      ✕ never repair or mutate production data
 │
 ├─ 4. Are rules or decisions too strict or complex?
-│    $code-review (Decision logic mode)
+│    $challenge-review (Decision logic mode)
 │      → assumptions → counterexamples → contradictions
 │      → simplification opportunities
 │      ├─ no change needed → stop
@@ -41,7 +41,7 @@ Natural-language request
 │
 ├─ 5. Short-lived data backfill or reprocessing job?
 │    $backfill-task
-│      → compact job contract (challenge it with $code-review, Contract mode)
+│      → compact job contract (challenge it with $challenge-review, Contract mode)
 │      → isolated API-driven worker
 │      → pause/resume + durable idempotency
 │      → focused verification
@@ -54,7 +54,7 @@ Natural-language request
 │
 └─ 7. Supporting actions
      $session-handoff  → preserve minimal continuation context at any stage
-     $code-review      → review a diff, challenge an artifact, or audit rules
+     $challenge-review → challenge an artifact or audit rules (diffs: built-in /code-review)
      $ship-change      → perform an explicitly authorized delivery action
      $transfer-job     → hand planned, token-heavy execution to Pi (explicit `/transfer-job` invocation only; never auto-selected)
 ```
@@ -67,9 +67,9 @@ Natural-language request
 | Explain an observed bug or failure | `$diagnose` | Root cause or ranked hypotheses |
 | Analyze production records or operations | `$production-database-analysis` | Read-only analysis report |
 | Design or implement a bounded backfill job | `$backfill-task` | Restartable job contract and guidance |
-| Review a completed change | `$code-review` (Change) | Findings by severity |
-| Challenge a spec, plan, or migration | `$code-review` (Contract) | Defects, counterexamples, verdict |
-| Challenge business or decision logic | `$code-review` (Decision logic) | Counterexamples and simplification |
+| Review a completed change | built-in `/code-review` (Codex `/review`) | Findings by severity |
+| Challenge a spec, plan, or migration | `$challenge-review` (Contract) | Defects, counterexamples, verdict |
+| Challenge business or decision logic | `$challenge-review` (Decision logic) | Counterexamples and simplification |
 | Continue work in another session | `$session-handoff` | Minimal handoff record |
 | Merge, deploy, migrate, or roll out | `$ship-change` | Quick checks, rollback plan, CI watch, short health report |
 
@@ -89,7 +89,7 @@ Implementation
   7. Perform the developer self-check and a focused verification.
 
 Optional
-  8. $code-review (Change mode) on the diff.
+  8. Built-in /code-review on the diff.
 ```
 
 Example: "Keep candidate attachments downloadable after the source email is deleted. Do not change filtering."
@@ -134,7 +134,7 @@ The bundled SQL checker is only a conservative static preflight. Database-enforc
 ## Branch 4: rules and decision logic
 
 ```text
-$code-review (Decision logic mode)
+$challenge-review (Decision logic mode)
   1. Identify inputs, outputs, invariants, assumptions, and precedence.
   2. Construct boundary, overlap, null, timing, and ordering counterexamples.
   3. Find contradictions, unreachable states, duplication, and hidden coupling.
@@ -148,7 +148,7 @@ $code-review (Decision logic mode)
 
 - `$test-writing` applies while writing tests for code the agent also writes. It runs without user review: independent oracles, red-first proof, frozen tests, boundary-only mocks.
 - `$engineering-quality` applies only while modifying code. It keeps changes minimal, explicit, typed, testable, and free from unrelated refactoring.
-- `$code-review` has three modes: Change (diff review), Contract (challenge an artifact against a supplied contract), and Decision logic (counterexamples for rules and state transitions). It reviews only and does not edit.
+- `$challenge-review` has two modes: Contract (challenge an artifact against a supplied contract) and Decision logic (counterexamples for rules and state transitions). Diff review is left to the built-in code review. It reviews only and does not edit.
 - `$session-handoff` can be used at any pause or context boundary. It records only verified continuation context.
 - `$ship-change` requires explicit authorization for the exact version, action, and environment. Implementation completion never grants deployment permission.
 

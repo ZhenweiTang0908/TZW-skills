@@ -24,7 +24,7 @@ free-form brief
   -> brief-to-mini-spec (walkthrough and diagrams when the flow branches)
   -> direct implementation or native plan mode
   -> developer self-check and focused verification
-  -> code-review (Change) when independent review is useful
+  -> built-in code review when independent review is useful
 ```
 
 ### Larger work
@@ -33,13 +33,13 @@ The formal Spec path (`brief-to-spec`, `spec-to-plan`, `verify-spec`) is depreca
 
 ### Risk review
 
-Use `code-review` in Contract mode to challenge a plan, migration, or design against its contract before execution. Use it in Change mode after implementation. The two judgments are separate.
+Use `challenge-review` in Contract mode to challenge a plan, migration, or design against its contract before execution. Use the built-in code review after implementation. The two judgments are separate.
 
 ### Investigation paths
 
 - Unexpected behavior: `diagnose`, then a Fix Contract before any authorized fix.
 - Production business data: `production-database-analysis`, with read-only controls and no data repair.
-- Rules or decision logic: `code-review` in Decision logic mode; if a change is chosen, write a Mini Spec.
+- Rules or decision logic: `challenge-review` in Decision logic mode; if a change is chosen, write a Mini Spec.
 - Observation of existing code: the `read-*` family, read-only.
 
 ## Composition
@@ -61,7 +61,7 @@ Work may escalate from the small path when investigation reveals new states, per
 └── .agents/
     └── skills/
         ├── brief-to-mini-spec/     # includes walkthrough and diagram guidance
-        ├── code-review/            # Change, Contract, and Decision logic modes
+        ├── challenge-review/       # Contract and Decision logic modes (diff review is built in)
         ├── diagnose/
         ├── production-database-analysis/
         ├── read-module/

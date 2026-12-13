@@ -11,7 +11,7 @@ skills_src="$root/.agents/skills"
 
 [[ $# -ge 1 ]] || { echo "usage: $0 <target-skills-dir> [...]" >&2; exit 1; }
 
-claude_skip=(code-review)
+claude_skip=(code-review)  # guard: never reuse a Claude Code built-in name
 
 skip_for_target() {
 	# $1 = skill name, $2 = target dir

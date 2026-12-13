@@ -23,15 +23,17 @@ class LinkSkillsTests(unittest.TestCase):
             self.assertFalse((target / "verify-change").is_symlink())
             self.assertFalse((target / "doubt-review").exists())
             self.assertTrue((target / "diagnose").is_symlink())
-            self.assertTrue((target / "code-review").is_symlink())
+            self.assertTrue((target / "challenge-review").is_symlink())
 
     def test_skips_claude_builtin_names_in_claude_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / ".claude" / "skills"
             target.mkdir(parents=True)
+            # A stale link from before code-review was renamed to challenge-review.
             os.symlink(ROOT / ".agents" / "skills" / "code-review", target / "code-review")
             self.run_script(str(target))
-            self.assertFalse((target / "code-review").exists())
+            self.assertFalse((target / "code-review").is_symlink())
+            self.assertTrue((target / "challenge-review").is_symlink())
             self.assertTrue((target / "diagnose").is_symlink())
 
 

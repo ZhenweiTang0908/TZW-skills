@@ -28,7 +28,7 @@ TZW-skills/
 │   │   ├── backfill-task/              # Resumable, idempotent backfill jobs
 │   │   ├── test-writing/               # Tests with independent oracles
 │   │   ├── engineering-quality/        # Code-quality constraints
-│   │   ├── code-review/                # Change, contract, and decision-logic review
+│   │   ├── challenge-review/           # Contract and decision-logic challenge
 │   │   ├── session-handoff/            # Continuation record
 │   │   ├── transfer-job/               # Hand planned execution work to Pi
 │   │   └── ship-change/                # Authorized merge, deploy, and migration
@@ -40,8 +40,8 @@ TZW-skills/
 │   │   ├── verify-spec/                # Verify against a spec
 │   │   ├── review-spec/                # Spec review
 │   │   ├── spec-explainer/             # Merged into brief-to-mini-spec
-│   │   ├── doubt-review/               # Merged into code-review
-│   │   └── logic-audit/                # Merged into code-review
+│   │   ├── doubt-review/               # Merged into challenge-review
+│   │   └── logic-audit/                # Merged into challenge-review
 │   ├── catalog.yaml                    # Category catalog
 │   ├── ROUTING.md / DESIGN.md          # Routing rules and design notes
 │   ├── docs/USER-GUIDE.md              # User guide
@@ -99,7 +99,7 @@ A pack covering requirements, design, implementation, verification, and release.
 | --- | --- |
 | `engineering-quality` | General quality constraints to follow while writing code. |
 | `test-writing` | Writing tests for code the agent also wrote: independent oracles, red-first proof, no test tampering. Runs without user review. |
-| `code-review` | Three modes: review code changes; challenge a spec, plan, or migration against its contract; audit business rules and state transitions for counterexamples. Linked to Codex only, to avoid clashing with Claude Code's built-in `/code-review`. |
+| `challenge-review` | Two modes: challenge a spec, plan, or migration against its contract; audit business rules and state transitions for counterexamples. Diff review is left to the built-in `/code-review`. |
 | `session-handoff` | Leave a compact handoff record when switching sessions or agents. |
 | `transfer-job` | Hand token-heavy, already-planned execution work to the Pi agent on DeepSeek Flash, then verify independently. Use only when explicitly asked. |
 | `ship-change` | Require explicit authorization before merging, deploying, or migrating, with pre/post checks and a rollback plan. |
