@@ -1,77 +1,64 @@
 ---
 name: ship-change
-description: Merge, deploy, execute migrations, roll out, or verify a release only after explicit user authorization for the exact target and environment. Use for production-affecting delivery with prechecks, postchecks, and recovery planning; implementation or passing tests never imply shipping permission. [NIU]
+description: Merge, deploy, run a migration, or roll out a change, including triggering and watching the CI/CD pipeline, only after explicit user authorization for the exact version and environment. Quick target checks, a rollback plan, a simple post-deploy check, and a short health report. Implementation or passing tests never imply shipping permission. [NIU]
 metadata:
   author: NiuNiu Tang
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Ship Change (NIU)
 
-Deliver an already implemented and appropriately verified change to an explicitly authorized target while preserving a recovery path.
+Get an already implemented change into the authorized environment, with a way back. Keep it fast: confirm, deploy, check once, report.
 
 ## Use when
 
-The user explicitly asks to merge, release, deploy, execute a migration, perform a rollout, or verify a release in a named target environment.
+The user explicitly asks to merge, release, deploy, run a migration, or roll out a named version to a named environment.
 
 ## Do not use when
 
 - The user only asked to implement, test, review, or prepare a release.
-- The target version, environment, authorization, or recovery expectations are ambiguous.
-- Required acceptance or pre-deploy checks have material failures.
-
-## Expected input
-
-Explicit shipping authorization, target revision or version, target environment, approved delivery mechanism, verification status, migration details when relevant, and available rollback or recovery procedure.
-
-## Inspect first
-
-Confirm repository and release instructions, current revision and worktree, CI or check status, dependency and migration order, environment identity, configuration differences, monitoring, and recovery mechanisms. Check who or what will be affected.
+- The version or environment is ambiguous. Ask one short question instead.
 
 ## Process
 
-1. Restate the authorized action, version, and environment.
-2. Run proportional pre-deploy checks and confirm unresolved risks.
-3. Establish rollback or forward-recovery criteria before mutation.
-4. Execute only the authorized release action using the project's supported mechanism.
-5. Observe completion; do not infer success from command submission alone.
-6. Run post-deploy checks against user-visible behavior, health, errors, and migration state as relevant.
-7. Report evidence, residual risk, and whether rollback criteria were triggered.
-
-For staged rollouts, define a bounded observation window and stop criteria. For irreversible migrations, require an approved recovery strategy appropriate to that irreversibility; a nominal rollback command is not enough.
+1. **Confirm the target (quick look, no test runs).**
+   - Version: the exact commit or tag is the one intended; the worktree is clean; it is pushed.
+   - Environment: the host, project, or cluster you are about to touch is the named one.
+   - CI status of that commit: already green. Read it; do not re-run test suites yourself.
+   - Migrations: whether there are any, and in which order they run relative to the code.
+2. **Fix the rollback before deploying.** One or two lines: how to go back (previous image or tag, `git revert` and redeploy, migration down script) and when to do it. For an irreversible migration, a backup or snapshot must exist first; otherwise stop.
+3. **Deploy** with the project's normal mechanism.
+   - If deployment runs through CI/CD (GitHub Actions, etc.), trigger it if needed and watch the run until it finishes. On failure, read the failing job's log and report the cause; do not patch production by hand.
+   - If deployment is manual (SSH, Docker Compose, nginx), run the documented commands and wait for them to finish. Submission is not completion.
+4. **Simple post-deploy check.** One or two signals, not a test suite: the service responds (health endpoint or home page returns 200), the running version is the new one, and no new errors appear in the last minutes of logs. If the change was user-visible, hit that one page or endpoint once.
+5. **Report** in the short format below. If the check failed, roll back per step 2 unless the user said otherwise, and say so.
 
 ## Output
 
-```markdown
-## Target Version
+Five lines in the response, no file required:
 
-## Target Environment
-
-## Pre-deploy Checks
-
-## Deployment Action
-
-## Post-deploy Verification
-
-## Rollback / Recovery Strategy
-
-## Result and Residual Risk
+```text
+Version:     <commit/tag> → <environment>
+Deploy:      <mechanism>, <CI run link or command>, <done/failed>
+Check:       <what was checked> → <ok/failed>
+Health:      <ok / degraded: one-line reason>
+Rollback:    <how>, <used: no/yes>
 ```
 
-When saving the release record, start from [the shipping report template](assets/shipping-report-template.md).
+Save it with [the shipping report template](assets/shipping-report-template.md) only when the user asks for a record.
 
 ## Permissions and safety
 
-Explicit authorization is required immediately before the production-affecting action. Authorization for implementation, tests, commit creation, or a different environment does not transfer. Do not mutate production data outside the approved release or migration mechanism.
+Authorization must name the version, action, and environment, and covers only that. Authorization to implement, test, commit, or ship to another environment does not transfer. Never change production data outside the release or migration itself.
 
-## Stop or escalate
+## Stop
 
-Stop on target mismatch, stale or unknown revision, failed required checks, unavailable monitoring, missing recovery path, unexpected blast radius, or results outside defined safety thresholds. Do not improvise a production fix without new authorization.
+Stop and report on: wrong or unknown version, wrong environment, red CI on that commit, no rollback path for an irreversible change, or a failed deploy. Do not improvise production fixes.
 
 ## Routing examples
 
-- Use: "Deploy commit abc123 to production using the standard pipeline and verify the attachment flow."
+- Use: "Deploy main to the ismism server and check the home page."
 - Do not use: "The change is ready." This is not shipping authorization.
-- Borderline: "Prepare it for release" permits checks and a release plan, not merge or deployment.
+- Borderline: "Prepare it for release" permits step 1 and a rollback note, not deployment.
 
 — NiuNiu Tang

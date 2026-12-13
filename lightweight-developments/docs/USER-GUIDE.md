@@ -71,7 +71,7 @@ Natural-language request
 | Challenge a spec, plan, or migration | `$code-review` (Contract) | Defects, counterexamples, verdict |
 | Challenge business or decision logic | `$code-review` (Decision logic) | Counterexamples and simplification |
 | Continue work in another session | `$session-handoff` | Minimal handoff record |
-| Merge, deploy, migrate, or roll out | `$ship-change` | Controlled delivery and post-check report |
+| Merge, deploy, migrate, or roll out | `$ship-change` | Quick checks, rollback plan, CI watch, short health report |
 
 ## Branch 1: small or bounded change
 
