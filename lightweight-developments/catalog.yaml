@@ -16,6 +16,7 @@ categories:
   feature:
   cross_cutting:
     - "engineering-quality"
+    - "test-writing"
   auxiliary:
     - "code-review"
     - "session-handoff"

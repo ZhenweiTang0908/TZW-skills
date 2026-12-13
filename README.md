@@ -26,6 +26,7 @@ TZW-skills/
 │   │   ├── read-state-and-model/       # Lifecycles and data relationships
 │   │   ├── excellence-gap/             # Gap between acceptable and excellent design
 │   │   ├── backfill-task/              # Resumable, idempotent backfill jobs
+│   │   ├── test-writing/               # Tests with independent oracles
 │   │   ├── engineering-quality/        # Code-quality constraints
 │   │   ├── code-review/                # Change, contract, and decision-logic review
 │   │   ├── session-handoff/            # Continuation record
@@ -97,6 +98,7 @@ A pack covering requirements, design, implementation, verification, and release.
 | Skill | Purpose |
 | --- | --- |
 | `engineering-quality` | General quality constraints to follow while writing code. |
+| `test-writing` | Writing tests for code the agent also wrote: independent oracles, red-first proof, no test tampering. Runs without user review. |
 | `code-review` | Three modes: review code changes; challenge a spec, plan, or migration against its contract; audit business rules and state transitions for counterexamples. Linked to Codex only, to avoid clashing with Claude Code's built-in `/code-review`. |
 | `session-handoff` | Leave a compact handoff record when switching sessions or agents. |
 | `transfer-job` | Hand token-heavy, already-planned execution work to the Pi agent on DeepSeek Flash, then verify independently. Use only when explicitly asked. |

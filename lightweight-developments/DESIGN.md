@@ -71,6 +71,7 @@ Work may escalate from the small path when investigation reveals new states, per
         ├── excellence-gap/
         ├── backfill-task/
         ├── engineering-quality/
+        ├── test-writing/           # AI-specific test rules: independent oracles, red proof, no tampering
         ├── session-handoff/
         ├── transfer-job/
         ├── ship-change/
@@ -92,7 +93,7 @@ The pack root contains a catalog, a structural validator, a description-overlap 
 
 ## Deliberate omissions
 
-There is no router skill, oral-input skill, generic brainstorming skill, generic planner, generic executor, generic testing skill, or separate spec-compliance skill. Native agent capabilities cover those concerns; duplicating them would increase routing ambiguity and context cost.
+There is no router skill, oral-input skill, generic brainstorming skill, generic planner, generic executor, or separate spec-compliance skill. Native agent capabilities cover those concerns (`test-writing` is not a generic testing guide: it only covers the failure modes of an agent testing its own code); duplicating them would increase routing ambiguity and context cost.
 
 There are no generic planning, implementation, or testing scripts. The included scripts check pack structure, packaging, symlink installation, and SQL static safety signals; none replaces agent judgment, database controls, or behavioral verification.
 

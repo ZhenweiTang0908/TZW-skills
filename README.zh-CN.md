@@ -26,6 +26,7 @@ TZW-skills/
 │   │   ├── read-state-and-model/       # 状态生命周期与数据关系
 │   │   ├── excellence-gap/             # 现状与优秀设计的差距
 │   │   ├── backfill-task/              # 可恢复、幂等的数据回填任务
+│   │   ├── test-writing/               # AI 自写自测的测试规则
 │   │   ├── engineering-quality/        # 代码质量约束
 │   │   ├── code-review/                # 改动、契约、决策逻辑三种审查
 │   │   ├── session-handoff/            # 会话交接记录
@@ -97,6 +98,7 @@ TZW-skills/
 | Skill | 用途 |
 | --- | --- |
 | `engineering-quality` | 写代码时遵守的通用质量约束。 |
+| `test-writing` | AI 给自己写的代码写测试：独立 oracle、先红后绿、不准改测试作弊。全自动，不需要人审。 |
 | `code-review` | 三种模式：审查代码改动；对照契约挑刺规格、方案或迁移；审计业务规则和状态流转的反例。只链接到 Codex，避免和 Claude Code 自带的 `/code-review` 撞名。 |
 | `session-handoff` | 换会话或换 Agent 时留下简洁的交接记录。 |
 | `transfer-job` | 把已定好计划、token 消耗大的重复执行工作交给 Pi（DeepSeek Flash），交回后独立验收。只在你显式输入 `/transfer-job` 时运行，不会自动触发。 |

@@ -15,6 +15,7 @@
 | Challenge a spec, plan, migration, or claim against its contract | `code-review` (Contract mode) | Review only; not drafting |
 | Audit business rules, routing, state transitions, or prompts for counterexamples | `code-review` (Decision logic mode) | Not an incident explanation; no automatic edits |
 | Apply implementation quality constraints | `engineering-quality` | Cross-cutting; not a primary workflow |
+| Write tests for code the agent also writes or changes | `test-writing` | Cross-cutting; not for diagnosing failing tests or reviewing a suite |
 | Preserve minimal continuation context | `session-handoff` | Not a transcript or project summary |
 | Hand off token-heavy, planned execution work to Pi | `transfer-job` | Only when the user invokes `/transfer-job` explicitly (at the start of the message); never auto-selected. Claude plans, Pi executes |
 | Merge, deploy, migrate, or roll out | `ship-change` | Requires explicit authorization |

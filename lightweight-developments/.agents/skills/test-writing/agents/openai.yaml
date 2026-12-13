@@ -1,0 +1,5 @@
+interface:
+  display_name: "Test Writing (NIU)"
+  short_description: "Write tests with independent oracles that can fail"
+  brand_color: "#16A34A"
+  default_prompt: "Use $test-writing to plan and write tests for this change with independent oracles, red-first proof, and no test tampering."

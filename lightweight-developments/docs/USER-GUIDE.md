@@ -2,7 +2,7 @@
 
 Describe the work naturally. The agent picks the smallest workflow that can produce reliable evidence. Invoke a skill with `$skill-name` only to force or correct routing.
 
-Active skills (14): `brief-to-mini-spec`, `diagnose`, `production-database-analysis`, `read-module`, `read-code-horizontally`, `read-code-vertically`, `read-state-and-model`, `excellence-gap`, `backfill-task`, `engineering-quality`, `code-review`, `session-handoff`, `transfer-job`, `ship-change`.
+Active skills (15): `brief-to-mini-spec`, `diagnose`, `production-database-analysis`, `read-module`, `read-code-horizontally`, `read-code-vertically`, `read-state-and-model`, `excellence-gap`, `backfill-task`, `engineering-quality`, `test-writing`, `code-review`, `session-handoff`, `transfer-job`, `ship-change`.
 
 Deprecated (moved to `.agents/deprecated-skills/`, not linked, not routed to): `brief-to-spec`, `spec-to-plan`, `verify-change`, `verify-spec`, `review-spec`, `spec-explainer` (folded into `brief-to-mini-spec`), `doubt-review` and `logic-audit` (folded into `code-review`).
 
@@ -146,6 +146,7 @@ $code-review (Decision logic mode)
 
 ## Cross-cutting and auxiliary skills
 
+- `$test-writing` applies while writing tests for code the agent also writes. It runs without user review: independent oracles, red-first proof, frozen tests, boundary-only mocks.
 - `$engineering-quality` applies only while modifying code. It keeps changes minimal, explicit, typed, testable, and free from unrelated refactoring.
 - `$code-review` has three modes: Change (diff review), Contract (challenge an artifact against a supplied contract), and Decision logic (counterexamples for rules and state transitions). It reviews only and does not edit.
 - `$session-handoff` can be used at any pause or context boundary. It records only verified continuation context.
